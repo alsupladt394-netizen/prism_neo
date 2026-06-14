@@ -1,0 +1,68 @@
+{
+  "database_url": {
+    "description": "PostgreSQL 数据库连接 URL",
+    "type": "string",
+    "hint": "使用 prism-neo 旧数据库的 DATABASE_URL，插件会直接读写旧表结构。",
+    "obvious_hint": true,
+    "default": ""
+  },
+  "currency": {
+    "description": "货币显示名",
+    "type": "string",
+    "default": "猫粮"
+  },
+  "admins": {
+    "description": "管理员用户 ID 列表",
+    "type": "list",
+    "hint": "填写平台用户 ID，例如 QQ 号。管理员可操作他人账户和 admin.* 指令。",
+    "default": []
+  },
+  "broadcast_targets": {
+    "description": "广播目标会话",
+    "type": "list",
+    "hint": "预留配置。用于后续定时/状态广播。",
+    "default": []
+  },
+  "pm_on_logout": {
+    "description": "登出后私聊通知目标",
+    "type": "list",
+    "hint": "填写 unified_msg_origin；为空则不主动通知。",
+    "default": []
+  },
+  "redeem_on_register": {
+    "description": "注册后自动发放礼包 ID",
+    "type": "int",
+    "default": 0
+  },
+  "auto_lock_on_login": {
+    "description": "登录成功后自动获取门锁临时密码",
+    "type": "bool",
+    "default": false
+  },
+  "logout_confirmation": {
+    "description": "登出前是否二次确认",
+    "type": "bool",
+    "default": false
+  },
+  "door": {
+    "description": "门锁配置",
+    "type": "object",
+    "items": {
+      "client_id": {
+        "description": "TTLock clientId",
+        "type": "string",
+        "default": ""
+      },
+      "access_token": {
+        "description": "TTLock accessToken",
+        "type": "string",
+        "default": ""
+      },
+      "main_lock_id": {
+        "description": "主门锁 ID",
+        "type": "int",
+        "default": 0
+      }
+    }
+  }
+}
